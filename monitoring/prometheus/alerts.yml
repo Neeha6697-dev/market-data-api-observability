@@ -1,0 +1,25 @@
+groups:
+  - name: market-data-api
+    rules:
+      - alert: MarketDataApiDown
+        expr: up{job="market-data-api"} == 0
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: Market Data API is unreachable
+          description: Prometheus has been unable to scrape the API for more than one minute.
+
+      - alert: MarketDataApiHighErrorRate
+        expr: |
+          (
+            sum(rate(application_errors_total[5m]))
+            /
+            clamp_min(sum(rate(http_requests_total[5m])), 0.001)
+          ) > 0.05
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: Market Data API error rate is elevated
+          description: More than 5% of requests returned 5xx responses for five minutes.
