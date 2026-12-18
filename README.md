@@ -1,5 +1,4 @@
 # Market Data API: Monitoring and Observability
-# project 1
 A small FastAPI market-data demo with Prometheus metrics, a provisioned Grafana dashboard, alert rules, Docker Compose, and a five-stage GitHub Actions pipeline.
 
 > Quotes are deterministic demo data, not live market prices or financial advice.
